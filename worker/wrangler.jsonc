@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quota-index",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      // To run your own copy: `wrangler d1 create quota-index` and paste its id here.
+      "binding": "DB",
+      "database_name": "quota-index",
+      "database_id": "67fadc23-891c-45bf-b95b-f941f63d989f",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

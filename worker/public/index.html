@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quota Index</title>
+  <meta name="description" content="How many tokens 1% of a Claude Code or Codex plan limit buys, measured on contributors' own machines. Every point shows its sample size.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <p class="eyebrow">Quota Index · open data</p>
+      <h1>What does 1% of your plan limit buy?</h1>
+      <p class="dek">Tokens that Claude Code and Codex logged on contributors' own machines, divided by the percent of the plan limit the same window used. Each point is the median for one plan in one week. <strong>n</strong> is the number of contributors behind it.</p>
+      <p class="status" id="status" aria-live="polite">Loading…</p>
+    </header>
+
+    <div class="controls" role="toolbar" aria-label="Chart options">
+      <div class="seg" role="radiogroup" aria-label="Limit window" data-control="window">
+        <button type="button" role="radio" aria-checked="true" data-value="weekly">Weekly limit</button>
+        <button type="button" role="radio" aria-checked="false" data-value="5h">5-hour limit</button>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Which tokens to count" data-control="metric">
+        <button type="button" role="radio" aria-checked="true" data-value="all">All tokens</button>
+        <button type="button" role="radio" aria-checked="false" data-value="no_cache_read">Without cache reads</button>
+        <button type="button" role="radio" aria-checked="false" data-value="output">Output only</button>
+      </div>
+    </div>
+
+    <section id="panels" class="panels" aria-label="Tokens per 1% of the limit, by plan and week"></section>
+    <div id="tooltip" class="tooltip" role="status" hidden></div>
+
+    <section class="table-wrap">
+      <h2>The numbers</h2>
+      <div class="scroll"><table id="table"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="notes">
+      <div>
+        <h2>How a point is measured</h2>
+        <ol>
+          <li>The collector reads the limit meter: Codex logs it on every turn; for Claude Code it runs the built-in <code>claude -p "/usage"</code>.</li>
+          <li>It sums the tokens the same tool logged on that machine from the start of the limit window to the reading.</li>
+          <li>Tokens divided by percent used gives tokens per 1%. Nothing is projected to 100% or to weeks without a reading.</li>
+          <li>A reading must be at least 10 steps of the meter (10% for Codex, which rounds to whole percent; 1% for Claude Code), so rounding moves a point by 10% at most.</li>
+          <li>Each contributor counts once per plan and week. Spread (25th to 75th percentile) appears from 5 contributors up.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>What this cannot see</h2>
+        <ol>
+          <li>Use on other surfaces (claude.ai or ChatGPT chat, other computers, cloud tasks) moves the meter but not the local token count, so it lowers a contributor's figure. Each contributor says whether they had such use; the table shows how many said no.</li>
+          <li>Cache reads are most of the tokens and are cheap, which is why three measures are offered. None of them is priced.</li>
+          <li>Plans, models and weeks differ. Compare a plan with itself across weeks before comparing plans.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Add your numbers</h2>
+        <pre><code># Python 3.9+, no dependencies (Codex files need
+# Python 3.14+ or the zstd command)
+pipx install "git+https://github.com/techwithtk/quota-index#subdirectory=collector"
+quota-index init
+quota-index snap
+quota-index submit</code></pre>
+        <p><code>submit</code> prints the exact payload and sends nothing until you type <em>yes</em>. Per point it sends: tool, plan, limit window, week, percent used, number of requests, and token counts by model. No prompts, file paths, project names, account ids or emails. <code>quota-index forget</code> deletes your rows.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p><a href="https://github.com/techwithtk/quota-index">Open source</a>, MIT. Not affiliated with Anthropic or OpenAI. Your IP address is not stored; rate limiting keeps a salted hash of it for about two hours.</p>
+    </footer>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

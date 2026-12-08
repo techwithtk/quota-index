@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quota-index"
+version = "0.1.0"
+description = "Measure how many tokens 1% of your Claude Code or Codex plan limit buys, and opt in to a public index."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Taufique Khan" }]
+dependencies = []
+
+[project.scripts]
+quota-index = "quota_index.cli:main"
+
+[tool.setuptools]
+packages = ["quota_index"]

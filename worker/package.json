@@ -1,0 +1,13 @@
+{
+  "name": "quota-index-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8799",
+    "db:local": "wrangler d1 migrations apply quota-index --local",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.1"
+  }
+}
