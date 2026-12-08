@@ -173,6 +173,61 @@ function renderReadout(weekly) {
     + `<span class="ro-n">median of n = ${p.n} contributor${p.n === 1 ? "" : "s"}</span>`;
 }
 
+/* ---------- FAQ answers: only latest API readings, each with its n ---------- */
+
+function readingLi(tool, plan, win, p) {
+  const who = p.n === 1 ? "n = 1" : `median of n = ${p.n}`;
+  return `<li><span class="f-what">${esc(TOOL_NAME[tool] || tool)} ${esc(planName(plan))} · ${esc(WINDOW_NAME[win])}</span>`
+    + `<b class="f-val">1% = ${fmt(p.all.median)} tokens</b>`
+    + `<span class="f-meta">${who} · week of ${esc(weekLabel(p.week, true))}</span></li>`;
+}
+const noneLi = (text) => `<li class="none">${esc(text)} <a href="#join">Add yours</a></li>`;
+const seriesOf = (data, tool) =>
+  (data?.series || []).filter((s) => s.tool === tool).sort((a, b) => rank(tool, a.plan) - rank(tool, b.plan));
+
+function faqReadings(all, ul) {
+  const wins = (ul.dataset.windows || "weekly,5h").split(",");
+  let html = "";
+  for (const tool of ul.dataset.tools.split(",")) {
+    const plans = ul.dataset.plans === "*"
+      ? [...new Set(wins.flatMap((w) => seriesOf(all[w], tool).map((s) => s.plan)))].sort((a, b) => rank(tool, a) - rank(tool, b))
+      : ul.dataset.plans.split(",");
+    if (!plans.length) html += noneLi(`No ${TOOL_NAME[tool]} readings yet.`);
+    for (const plan of plans) {
+      let found = false;
+      for (const win of wins) {
+        const s = seriesOf(all[win], tool).find((x) => x.plan === plan);
+        if (s) { html += readingLi(tool, plan, win, latest(s)); found = true; }
+      }
+      if (!found) html += noneLi(`No ${TOOL_NAME[tool]} ${planName(plan)} readings yet.`);
+    }
+  }
+  return html;
+}
+
+function faqTrend(all, ul) {
+  const tool = ul.dataset.tools;
+  const series = seriesOf(all.weekly, tool);
+  if (!series.length) return noneLi(`No ${TOOL_NAME[tool]} weekly readings yet.`);
+  let maxN = 0, html = "";
+  for (const s of series) {
+    const n = Math.max(...s.points.map((p) => p.n));
+    maxN = Math.max(maxN, n);
+    html += `<li><span class="f-what">${esc(TOOL_NAME[tool])} ${esc(planName(s.plan))} · weekly limit</span>`
+      + `<b class="f-val">${s.points.length} week${s.points.length === 1 ? "" : "s"} measured</b>`
+      + `<span class="f-meta">largest n = ${n}</span></li>`;
+  }
+  return html + (maxN < 5
+    ? noneLi("Too few contributors to tell yet: no week has 5 or more.")
+    : `<li class="none">Some weeks have 5 or more contributors: see the <a href="#series">Week by week</a> chart.</li>`);
+}
+
+function renderFaq(all) {
+  for (const ul of document.querySelectorAll("[data-faq]")) {
+    ul.innerHTML = ul.dataset.faq === "trend" ? faqTrend(all, ul) : faqReadings(all, ul);
+  }
+}
+
 function buildMeter() {
   const m = $("meter");
   if (!m || m.children.length) return;
@@ -422,9 +477,11 @@ Promise.all([load("weekly"), load("5h")])
   .then(([weekly, fiveH]) => {
     renderTicker({ weekly, "5h": fiveH });
     renderReadout(weekly);
+    renderFaq({ weekly, "5h": fiveH });
   })
   .catch(() => {
     renderTicker({});
     $("readout").innerHTML = `<span class="ro-label">Could not load the latest reading</span>`;
+    document.querySelectorAll("[data-faq]").forEach((ul) => { ul.innerHTML = `<li class="none">Could not load the readings.</li>`; });
   });
 render();

@@ -17,6 +17,25 @@ quota-index submit
 
 `submit` prints the exact payload and sends nothing until you type `yes`.
 
+## Questions
+
+The [live page](https://quota-index.virginai-shop.workers.dev/#faq) answers these with the latest readings, each with its n. As of December 8, 2026 there is one contributor, with readings for Claude Code Max 5x and Codex Plus only.
+
+**How much Claude Code usage do you get with Pro?**
+Claude Code's `/usage` screen shows percent used, not tokens. No Pro readings yet. Add yours to put Pro on the board.
+
+**What is the Claude Code weekly limit? Does Claude Code have a token limit?**
+It has a 5-hour limit and a weekly limit, both shown as percent used with a reset time. How many tokens fit is not shown; this index measures it as tokens per 1% of each limit, by plan and week.
+
+**Were Claude Code limits reduced?**
+The week-by-week chart is built to show it: if 1% of the same plan buys fewer tokens than before, its line drops. With few contributors, one person switching models or working differently moves the line just as much, so read a drop as a signal only in weeks with 5 or more contributors. No week has that yet.
+
+**When do Claude Code and Codex limits reset?**
+Claude Code's `/usage` prints when each of your limits resets. Codex writes the reset time of each window into its session logs on every turn. The collector counts tokens from the window start: the reset time minus 5 hours, or minus 7 days.
+
+**How do Codex usage limits compare with Claude Code? Codex Plus vs Pro?**
+Both show limits as percent used, so the index compares tokens per 1%. Tokens are not priced and the models differ, so read the numbers next to each plan's price, and compare a plan with itself across weeks first. No Codex Pro readings yet.
+
 ## Run your own copy
 
 ```bash

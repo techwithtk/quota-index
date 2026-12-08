@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quota Index · What 1% of your Claude Code or Codex plan buys</title>
-  <meta name="description" content="How many tokens 1% of a Claude Code or Codex plan limit buys, measured on contributors' own machines. Every point shows its sample size.">
+  <title>Claude Code &amp; Codex usage limits, measured in tokens · Quota Index</title>
+  <meta name="description" content="Claude Code and Codex usage limits in tokens: what 1% of the weekly or 5-hour limit buys, by plan and week, measured on contributors' own machines. Every number shows its sample size.">
   <meta property="og:title" content="Quota Index · What does 1% of your plan limit buy?">
   <meta property="og:description" content="Open, crowd-sourced token rates for Claude Code and Codex plans. Measured, never projected. n on every number.">
   <meta name="theme-color" content="#eeeae0" media="(prefers-color-scheme: light)">
@@ -24,6 +24,7 @@
       <nav class="nav" aria-label="Sections">
         <a href="#series">Series</a>
         <a href="#method">Method</a>
+        <a href="#faq">FAQ</a>
         <a href="#join" class="nav-cta">Add yours</a>
         <a href="https://github.com/techwithtk/quota-index" class="nav-gh">GitHub ↗</a>
       </nav>
@@ -129,10 +130,68 @@
       </div>
     </section>
 
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <header class="sec-head rv">
+        <span class="sec-num">04</span>
+        <h2 id="faq-title">Questions, answered with data</h2>
+        <p class="sec-dek">Every number below is a measured reading with its n next to it. Where nothing has been measured yet, the answer says so.</p>
+      </header>
+      <div class="qa-list">
+        <article class="qa rv">
+          <h3><span class="qn">Q.01</span>How much Claude Code usage do you get with Pro?</h3>
+          <div class="a">
+            <p>Claude Code's <code>/usage</code> screen shows percent used, not tokens. What contributors on Pro measured for 1% of each limit:</p>
+            <ul class="facts" data-faq="readings" data-tools="claude-code" data-plans="pro"><li class="none">Loading readings…</li></ul>
+          </div>
+        </article>
+        <article class="qa rv">
+          <h3><span class="qn">Q.02</span>What is the Claude Code weekly limit?</h3>
+          <div class="a">
+            <p><code>/usage</code> shows it as a percent used plus a reset time. It does not give a number of tokens. What 1% of the weekly limit bought, by plan:</p>
+            <ul class="facts" data-faq="readings" data-tools="claude-code" data-plans="*" data-windows="weekly"><li class="none">Loading readings…</li></ul>
+          </div>
+        </article>
+        <article class="qa rv">
+          <h3><span class="qn">Q.03</span>Does Claude Code have a token limit?</h3>
+          <div class="a">
+            <p>It has a 5-hour limit and a weekly limit, both shown as percent used. How many tokens fit in them is not shown; that is what this index measures. For 1% of the 5-hour limit:</p>
+            <ul class="facts" data-faq="readings" data-tools="claude-code" data-plans="*" data-windows="5h"><li class="none">Loading readings…</li></ul>
+          </div>
+        </article>
+        <article class="qa rv">
+          <h3><span class="qn">Q.04</span>Were Claude Code limits reduced?</h3>
+          <div class="a">
+            <p>The <a href="#series">Week by week</a> chart is built for this: if 1% of the same plan buys fewer tokens than before, its line drops. With few contributors, one person switching models or working differently moves the line just as much, so read a drop as a signal only in weeks with 5 or more contributors.</p>
+            <ul class="facts" data-faq="trend" data-tools="claude-code"><li class="none">Loading readings…</li></ul>
+          </div>
+        </article>
+        <article class="qa rv">
+          <h3><span class="qn">Q.05</span>When do Claude Code and Codex limits reset?</h3>
+          <div class="a">
+            <p>Claude Code's <code>/usage</code> prints when each of your limits resets. Codex writes the reset time of each limit window into its session logs on every turn. The collector reads those same times and counts tokens from the start of the window: the reset time minus 5 hours, or minus 7 days.</p>
+          </div>
+        </article>
+        <article class="qa rv">
+          <h3><span class="qn">Q.06</span>How do Codex usage limits compare with Claude Code?</h3>
+          <div class="a">
+            <p>Both show limits as percent used, so the comparison here is tokens per 1%. Tokens are not priced and the models differ, so read it next to each plan's price, and compare a plan with itself across weeks first. Latest weekly readings:</p>
+            <ul class="facts" data-faq="readings" data-tools="claude-code,codex" data-plans="*" data-windows="weekly"><li class="none">Loading readings…</li></ul>
+          </div>
+        </article>
+        <article class="qa rv">
+          <h3><span class="qn">Q.07</span>Codex usage limits: Plus vs Pro</h3>
+          <div class="a">
+            <p>What 1% of each Codex limit bought on each plan:</p>
+            <ul class="facts" data-faq="readings" data-tools="codex" data-plans="plus,pro"><li class="none">Loading readings…</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="join" id="join" aria-labelledby="join-title">
       <div class="wrap">
         <div class="join-in rv">
-          <span class="sec-num">04</span>
+          <span class="sec-num">05</span>
           <h2 id="join-title">Add your numbers.<br><em>Four commands, one yes.</em></h2>
           <div class="term">
             <div class="term-bar"><span>terminal · Python 3.9+, no dependencies</span><button type="button" class="copy" id="copy">Copy</button></div>
